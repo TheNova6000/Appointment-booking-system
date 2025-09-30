@@ -1,0 +1,108 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <div class="card border-0 shadow-sm">
+            <div class="card-header bg-primary bg-gradient text-white">
+                <div class="d-flex align-items-center">
+                    <div class="avatar-circle bg-white text-primary d-flex align-items-center justify-content-center rounded-circle me-3" style="width: 50px; height: 50px;">
+                        <i class="bi bi-person-fill fs-4"></i>
+                    </div>
+                    <div>
+                        <h4 class="mb-0 fw-bold">Book Appointment with Dr. {{ doctor.name }}</h4>
+                        <p class="mb-0">{{ doctor.specialization }}</p>
+                    </div>
+                </div>
+            </div>
+            <div class="card-body">
+                <div class="row mb-4">
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-hospital text-primary me-2"></i>
+                            <div>
+                                <h6 class="text-muted mb-0">Hospital</h6>
+                                <p class="mb-0 fw-bold">{{ doctor.hospital.name if doctor.hospital else 'N/A' }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-md-6">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-telephone text-primary me-2"></i>
+                            <div>
+                                <h6 class="text-muted mb-0">Contact</h6>
+                                <p class="mb-0 fw-bold">{{ doctor.contact }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% if doctor.hospital %}
+                    <div class="col-md-12">
+                        <div class="d-flex align-items-center mb-3">
+                            <i class="bi bi-geo-alt text-primary me-2"></i>
+                            <div>
+                                <h6 class="text-muted mb-0">Address</h6>
+                                <p class="mb-0 fw-bold">{{ doctor.hospital.address }}</p>
+                            </div>
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                {% if form.slot_id.choices %}
+                    <form method="POST" action="">
+                        {{ form.hidden_tag() }}
+                        <div class="mb-4">
+                            <label for="slot_id" class="form-label fw-bold">
+                                <i class="bi bi-calendar-range me-2"></i> Select Time Slot
+                            </label>
+                            <select class="form-select" id="slot_id" name="slot_id">
+                                <option value="">Select a time slot</option>
+                                {% for value, label in form.slot_id.choices %}
+                                    <option value="{{ value }}">{{ label }}</option>
+                                {% endfor %}
+                            </select>
+                            {% if form.slot_id.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.slot_id.errors %}
+                                        <small><i class="bi bi-exclamation-circle me-1"></i> {{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="mb-4">
+                            <label for="notes" class="form-label fw-bold">
+                                <i class="bi bi-chat-text me-2"></i> Additional Notes (Optional)
+                            </label>
+                            {{ form.notes(class="form-control", rows="3", placeholder="Any specific symptoms or requests...") }}
+                            {% if form.notes.errors %}
+                                <div class="text-danger mt-1">
+                                    {% for error in form.notes.errors %}
+                                        <small><i class="bi bi-exclamation-circle me-1"></i> {{ error }}</small>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                        </div>
+                        <div class="d-grid">
+                            {{ form.submit(class="btn btn-primary", value="Book Appointment") }}
+                        </div>
+                    </form>
+                {% else %}
+                    <div class="card border-0 shadow-sm bg-light">
+                        <div class="card-body text-center p-5">
+                            <div class="mb-4">
+                                <i class="bi bi-calendar-x text-warning" style="font-size: 4rem;"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3">No Available Slots</h4>
+                            <p class="text-muted mb-4">No available appointment slots for this doctor. Please check back later or contact the doctor directly.</p>
+                            <a href="{{ url_for('search') }}" class="btn btn-outline-primary">
+                                <i class="bi bi-arrow-left me-2"></i> Find Other Doctors
+                            </a>
+                        </div>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

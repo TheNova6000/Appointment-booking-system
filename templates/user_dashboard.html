@@ -1,0 +1,139 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-12">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="fw-bold">My Appointments</h2>
+            <a href="{{ url_for('search') }}" class="btn btn-primary">
+                <i class="bi bi-plus-circle me-2"></i> Book New Appointment
+            </a>
+        </div>
+
+        {% if appointments %}
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead>
+                                <tr>
+                                    <th>Doctor</th>
+                                    <th>Hospital</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Status</th>
+                                    <th>Notes</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                {% for appointment in appointments %}
+                                    <tr>
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <div class="avatar-circle bg-primary text-white d-flex align-items-center justify-content-center rounded-circle me-2" style="width: 40px; height: 40px;">
+                                                    <i class="bi bi-person-fill"></i>
+                                                </div>
+                                                <div>
+                                                    <div class="fw-bold">{{ appointment.doctor.name }}</div>
+                                                    <div class="text-muted small">{{ appointment.doctor.specialization }}</div>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td>{{ appointment.doctor.hospital.name if appointment.doctor.hospital else 'N/A' }}</td>
+                                        <td>{{ appointment.date.strftime('%Y-%m-%d') }}</td>
+                                        <td>{{ appointment.start_time.strftime('%H:%M') }} - {{ appointment.end_time.strftime('%H:%M') }}</td>
+                                        <td>
+                                            {% if appointment.date >= now %}
+                                                <span class="badge bg-success">Upcoming</span>
+                                            {% else %}
+                                                <span class="badge bg-secondary">Completed</span>
+                                            {% endif %}
+                                        </td>
+                                        <td>{{ appointment.notes or 'N/A' }}</td>
+                                        <td>
+                                            {% if appointment.date >= now %}
+                                                <form action="{{ url_for('cancel_appointment', appointment_id=appointment.id) }}" method="post" onsubmit="return confirm('Are you sure you want to cancel this appointment?');">
+                                                    <button type="submit" class="btn btn-sm btn-outline-danger">
+                                                        <i class="bi bi-x-circle me-1"></i> Cancel
+                                                    </button>
+                                                </form>
+                                            {% else %}
+                                                <button class="btn btn-sm btn-secondary" disabled>
+                                                    <i class="bi bi-check-circle me-1"></i> Completed
+                                                </button>
+                                            {% endif %}
+                                        </td>
+                                    </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <div class="card border-0 shadow-sm">
+                <div class="card-body text-center p-5">
+                    <div class="mb-4">
+                        <i class="bi bi-calendar-x text-muted" style="font-size: 4rem;"></i>
+                    </div>
+                    <h4 class="fw-bold mb-3">No Appointments Found</h4>
+                    <p class="text-muted mb-4">You don't have any appointments yet. Find a doctor and book your first appointment.</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-primary">
+                        <i class="bi bi-search me-2"></i> Find Doctors
+                    </a>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mt-4">
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon-box bg-primary bg-gradient rounded-circle p-3 d-inline-block me-3">
+                        <i class="bi bi-calendar-check text-white" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title fw-bold mb-0">Total Appointments</h5>
+                    </div>
+                </div>
+                <p class="card-text fs-4 fw-bold">{{ appointments|length }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon-box bg-success bg-gradient rounded-circle p-3 d-inline-block me-3">
+                        <i class="bi bi-calendar-range text-white" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title fw-bold mb-0">Upcoming</h5>
+                    </div>
+                </div>
+                <p class="card-text fs-4 fw-bold">{{ appointments|selectattr('is_booked')|selectattr('date', '>=', now)|list|length }}</p>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4 mb-4">
+        <div class="card border-0 shadow-sm h-100">
+            <div class="card-body">
+                <div class="d-flex align-items-center mb-3">
+                    <div class="icon-box bg-secondary bg-gradient rounded-circle p-3 d-inline-block me-3">
+                        <i class="bi bi-calendar-check text-white" style="font-size: 1.5rem;"></i>
+                    </div>
+                    <div>
+                        <h5 class="card-title fw-bold mb-0">Completed</h5>
+                    </div>
+                </div>
+                <p class="card-text fs-4 fw-bold">{{ appointments|selectattr('date', '<', now)|list|length }}</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

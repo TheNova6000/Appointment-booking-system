@@ -1,0 +1,109 @@
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-5">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5">
+                <div class="text-center mb-4">
+                    <div class="icon-box bg-primary bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-person-plus-fill text-white" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h3 class="fw-bold">Create Account</h3>
+                    <p class="text-muted">Join us today and book appointments with ease</p>
+                </div>
+
+                <form method="POST" action="">
+                    {{ form.hidden_tag() }}
+                    <div class="mb-3">
+                        <label for="name" class="form-label fw-bold">
+                            <i class="bi bi-person-badge me-2"></i> Full Name
+                        </label>
+                        {{ form.name(class="form-control", placeholder="Enter your full name") }}
+                        {% if form.name.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.name.errors %}
+                                    <small><i class="bi bi-exclamation-circle me-1"></i> {{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="username" class="form-label fw-bold">
+                            <i class="bi bi-person me-2"></i> Username
+                        </label>
+                        {{ form.username(class="form-control", placeholder="Choose a username") }}
+                        {% if form.username.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.username.errors %}
+                                    <small><i class="bi bi-exclamation-circle me-1"></i> {{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="email" class="form-label fw-bold">
+                            <i class="bi bi-envelope me-2"></i> Email
+                        </label>
+                        {{ form.email(class="form-control", placeholder="Enter your email") }}
+                        {% if form.email.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.email.errors %}
+                                    <small><i class="bi bi-exclamation-circle me-1"></i> {{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password" class="form-label fw-bold">
+                            <i class="bi bi-lock me-2"></i> Password
+                        </label>
+                        {{ form.password(class="form-control", placeholder="Create a password") }}
+                        {% if form.password.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.password.errors %}
+                                    <small><i class="bi bi-exclamation-circle me-1"></i> {{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-3">
+                        <label for="password2" class="form-label fw-bold">
+                            <i class="bi bi-lock-fill me-2"></i> Confirm Password
+                        </label>
+                        {{ form.password2(class="form-control", placeholder="Confirm your password") }}
+                        {% if form.password2.errors %}
+                            <div class="text-danger mt-1">
+                                {% for error in form.password2.errors %}
+                                    <small><i class="bi bi-exclamation-circle me-1"></i> {{ error }}</small>
+                                {% endfor %}
+                            </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="mb-4 form-check p-0">
+                        <div class="form-check form-switch">
+                            {{ form.is_doctor(class="form-check-input") }}
+                            {{ form.is_doctor.label(class="form-check-label fw-bold") }}
+                        </div>
+                        <small class="text-muted">Check this if you are registering as a doctor</small>
+                    </div>
+
+                    <div class="d-grid mb-4">
+                        {{ form.submit(class="btn btn-primary", value="Create Account") }}
+                    </div>
+                </form>
+
+                <div class="text-center">
+                    <p class="mb-0">Already have an account? <a href="{{ url_for('login') }}" class="fw-bold text-primary">Login here</a></p>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

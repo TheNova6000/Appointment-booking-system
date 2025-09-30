@@ -1,0 +1,351 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="hero-section text-center">
+    <h1 class="display-4 fw-bold mb-4">Appointment Booking System</h1>
+    <p class="lead fs-4">Find and book appointments with doctors easily and efficiently</p>
+    <div class="mt-5">
+        {% if not current_user.is_authenticated %}
+            <a href="{{ url_for('register') }}" class="btn btn-light btn-lg me-3 px-4 py-3">Get Started <i class="bi bi-arrow-right-circle ms-2"></i></a>
+            <a href="{{ url_for('login') }}" class="btn btn-outline-light btn-lg px-4 py-3">Sign In</a>
+        {% else %}
+            {% if current_user.is_doctor %}
+                <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-light btn-lg px-4 py-3">Go to Dashboard <i class="bi bi-speedometer2 ms-2"></i></a>
+            {% else %}
+                <a href="{{ url_for('search') }}" class="btn btn-light btn-lg px-4 py-3">Find Doctors <i class="bi bi-search ms-2"></i></a>
+            {% endif %}
+        {% endif %}
+    </div>
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center fw-bold mb-4">Quick Actions</h2>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        {% if current_user.is_doctor %}
+            <!-- Doctor-specific quick actions -->
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-primary bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-speedometer2 text-white" style="font-size: 2.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Dashboard</h5>
+                        <p class="card-text">Manage your appointments and schedule.</p>
+                        <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-primary mt-3">Go to Dashboard</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-success bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-cloud-upload text-white" style="font-size: 2.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Upload Schedule</h5>
+                        <p class="card-text">Add your availability schedule.</p>
+                        <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-success mt-3">Upload Schedule</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-info bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-calendar-check text-white" style="font-size: 2.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Appointments</h5>
+                        <p class="card-text">View all your appointments.</p>
+                        <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-info mt-3">View Appointments</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-warning bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-person-gear text-white" style="font-size: 2.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Profile</h5>
+                        <p class="card-text">Update your profile information.</p>
+                        <a href="{{ url_for('doctor_profile') }}" class="btn btn-warning mt-3">Edit Profile</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <!-- Patient-specific quick actions -->
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-primary bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-search text-white" style="font-size: 2.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Search Doctors</h5>
+                        <p class="card-text">Find doctors by specialization, hospital, or location.</p>
+                        <a href="{{ url_for('search') }}" class="btn btn-primary mt-3">Search Now</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-success bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-geo-alt text-white" style="font-size: 2.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Nearby Doctors</h5>
+                        <p class="card-text">Find doctors near your location with our proximity search.</p>
+                        <a href="{{ url_for('search') }}" class="btn btn-success mt-3">Find Nearby</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-info bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-calendar-check text-white" style="font-size: 2.5rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Appointment History</h5>
+                        <p class="card-text">View your past and upcoming appointments.</p>
+                        <a href="{{ url_for('user_dashboard') }}" class="btn btn-info mt-3">View History</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% else %}
+        <!-- Quick actions for non-logged-in users -->
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-primary bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-search text-white" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Search Doctors</h5>
+                    <p class="card-text">Find doctors by specialization, hospital, or location.</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-primary mt-3">Search Now</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-success bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-geo-alt text-white" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Nearby Doctors</h5>
+                    <p class="card-text">Find doctors near your location with our proximity search.</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-success mt-3">Find Nearby</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-info bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-calendar-check text-white" style="font-size: 2.5rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Appointment History</h5>
+                    <p class="card-text">View your past and upcoming appointments.</p>
+                    <a href="{{ url_for('login') }}" class="btn btn-info mt-3">Login to View</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<div class="row mb-5">
+    <div class="col-12">
+        <h2 class="text-center fw-bold mb-4">Additional Services</h2>
+    </div>
+
+    {% if current_user.is_authenticated %}
+        {% if current_user.is_doctor %}
+            <!-- Doctor-specific additional services -->
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-warning bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-star text-white" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Patient Reviews</h5>
+                        <p class="card-text">View and respond to patient reviews and ratings.</p>
+                        <a href="#" class="btn btn-warning mt-3">View Reviews</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-secondary bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-calendar-event text-white" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Calendar</h5>
+                        <p class="card-text">View and manage your appointment calendar.</p>
+                        <a href="{{ url_for('doctor_dashboard') }}" class="btn btn-secondary mt-3">View Calendar</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-danger bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-file-earmark-medical text-white" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Medical Records</h5>
+                        <p class="card-text">Access and manage patient medical records.</p>
+                        <a href="#" class="btn btn-danger mt-3">View Records</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-dark bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-cash-coin text-white" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Billing</h5>
+                        <p class="card-text">Manage payments and billing information.</p>
+                        <a href="#" class="btn btn-dark mt-3">View Billing</a>
+                    </div>
+                </div>
+            </div>
+        {% else %}
+            <!-- Patient-specific additional services -->
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-warning bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-star text-white" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Top Rated Doctors</h5>
+                        <p class="card-text">Browse our highest-rated doctors in your area.</p>
+                        <a href="{{ url_for('search') }}" class="btn btn-warning mt-3">View Top Rated</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-secondary bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-clock text-white" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Available Now</h5>
+                        <p class="card-text">Find doctors with immediate availability.</p>
+                        <a href="{{ url_for('search') }}" class="btn btn-secondary mt-3">Find Available</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-danger bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-heart-pulse text-white" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Specialists</h5>
+                        <p class="card-text">Find specialists for specific medical conditions.</p>
+                        <a href="{{ url_for('search') }}" class="btn btn-danger mt-3">Find Specialists</a>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3 mb-4">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-body text-center p-4">
+                        <div class="icon-box bg-dark bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                            <i class="bi bi-hospital text-white" style="font-size: 2rem;"></i>
+                        </div>
+                        <h5 class="card-title fw-bold">Hospitals</h5>
+                        <p class="card-text">Browse hospitals and clinics in your area.</p>
+                        <a href="{{ url_for('search') }}" class="btn btn-dark mt-3">View Hospitals</a>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    {% else %}
+        <!-- Additional services for non-logged-in users -->
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-warning bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-star text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Top Rated Doctors</h5>
+                    <p class="card-text">Browse our highest-rated doctors in your area.</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-warning mt-3">View Top Rated</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-secondary bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-clock text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Available Now</h5>
+                    <p class="card-text">Find doctors with immediate availability.</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-secondary mt-3">Find Available</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-danger bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-heart-pulse text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Specialists</h5>
+                    <p class="card-text">Find specialists for specific medical conditions.</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-danger mt-3">Find Specialists</a>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-3 mb-4">
+            <div class="card border-0 shadow-sm h-100">
+                <div class="card-body text-center p-4">
+                    <div class="icon-box bg-dark bg-gradient rounded-circle p-3 d-inline-block mb-3">
+                        <i class="bi bi-hospital text-white" style="font-size: 2rem;"></i>
+                    </div>
+                    <h5 class="card-title fw-bold">Hospitals</h5>
+                    <p class="card-text">Browse hospitals and clinics in your area.</p>
+                    <a href="{{ url_for('search') }}" class="btn btn-dark mt-3">View Hospitals</a>
+                </div>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+<div class="row mt-5 mb-4">
+    <div class="col-12">
+        <div class="card border-0 shadow-sm">
+            <div class="card-body p-5">
+                <div class="row align-items-center">
+                    <div class="col-md-6">
+                        <h3 class="fw-bold">Why Choose Our Platform?</h3>
+                        <ul class="list-unstyled mt-4">
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                                <span>Easy-to-use interface for both doctors and patients</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                                <span>Real-time availability updates</span>
+                            </li>
+                            <li class="mb-3 d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                                <span>Secure and confidential appointment management</span>
+                            </li>
+                            <li class="d-flex align-items-center">
+                                <i class="bi bi-check-circle-fill text-success me-3 fs-5"></i>
+                                <span>Location-based doctor search</span>
+                            </li>
+                        </ul>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <img src="https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=600&q=80" alt="Appointment Booking" class="img-fluid rounded-4 shadow">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
